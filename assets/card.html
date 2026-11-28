@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset='utf-8'><title>uk-tokenizer-bench</title><link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap'><style>
+:root{--bg:#08060F;--panel:#0D0A1A;--line:#221B45;--ink:#F5EFE6;--muted:#A39FCB;--gold:#C8A040;--cyan:#22D3EE;--violet:#A78BFA}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg)}
+body{width:1600px;height:2000px;padding:72px 72px 56px;color:var(--ink);font:400 26px/1.45 'Inter',system-ui,sans-serif;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:14px;padding-bottom:8px}
+.who{font:500 22px 'JetBrains Mono',monospace;color:var(--muted)}
+h1{font:700 76px/1.02 'Inter Tight','Inter',sans-serif;letter-spacing:-0.02em;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{font-size:30px;color:var(--muted);max-width:1300px}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:24px;flex:1;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 34px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.panel h2{font:600 30px 'Inter Tight','Inter',sans-serif;margin:0;color:var(--ink)}
+.panel p{margin:0}.hl{color:var(--gold);font-weight:600}.c{color:var(--cyan)}
+.wide{grid-column:1/-1}
+.chart img{flex:1;min-height:0;width:100%;object-fit:contain;display:block}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+ol li{display:flex;gap:16px;align-items:flex-start}
+ol li::before{counter-increment:s;content:counter(s);flex:none;width:44px;height:44px;border-radius:22px;border:2px solid var(--gold);color:var(--gold);font:600 22px/40px 'JetBrains Mono',monospace;text-align:center}
+pre{margin:0;background:#05040A;border:1px solid var(--line);border-radius:14px;padding:22px 24px;font:400 21px/1.5 'JetBrains Mono',monospace;color:var(--ink);white-space:pre-wrap}
+pre .k{color:var(--violet)}pre .s{color:var(--gold)}pre .m{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:23px}
+th{font-weight:500;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.n{text-align:right}tr.bad td{color:var(--gold)}
+.eq{font:500 26px 'JetBrains Mono',monospace;color:var(--ink);background:#05040A;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+footer{display:flex;justify-content:space-between;font:500 22px 'JetBrains Mono',monospace;color:var(--muted)}
+</style></head><body><header><div class='who'>Bohdan Havryliuk · github.com/bogdan734/uk-tokenizer-bench</div><h1>What Ukrainian <em>costs</em> in tokens</h1><div class='sub'>Public tokenizers on FLORES-200, every version of an in-house vocabulary, and three mistakes that break a tokenizer.</div></header><div class='grid'>
+<div class='panel'><h2>The idea</h2>
+<p>The same sentence costs <span class='hl'>1.6–2.5×</span> the tokens in Ukrainian as in English with Gemma, Llama, GPT-4o, Mistral and Qwen.</p>
+<p>A vocabulary built for Ukrainian closes the gap: <span class='c'>×1.04</span> for Lapa, ×1.10 for Kalorad v3, both byte-exact on text and code.</p>
+<div class='eq'>cost = tokens(uk) / tokens(en)</div></div>
+<div class='panel'><h2>Three ways to break it</h2><ol>
+<li><span>Force common words in: "далеко" becomes <span class='hl'>д·але·ко</span>, +10% tokens.</span></li>
+<li><span>Collapse whitespace: code <span class='hl'>loses its indentation</span>.</span></li>
+<li><span>NFKC: "м²" comes back as <span class='hl'>м2</span>.</span></li></ol></div>
+<div class='panel wide chart'><h2>Tokens per Ukrainian word, lower is cheaper</h2><img src='tokens_per_word.png'></div>
+<div class='panel'><h2>Kalorad vocabularies</h2><table>
+<tr><th>version</th><th>tok/word uk</th><th>vs en</th><th>code back</th></tr>
+<tr class='bad'><td>v1 (had bugs)</td><td class='n'>2.11</td><td class='n'>×1.34</td><td class='n'>2.3%</td></tr>
+<tr><td>v2, medium</td><td class='n'>1.68</td><td class='n'>×1.06</td><td class='n'>100%</td></tr>
+<tr><td>v3 (in use)</td><td class='n'>1.78</td><td class='n'>×1.10</td><td class='n'>100%</td></tr>
+<tr><td>v4, experiment</td><td class='n'>1.60</td><td class='n'>×1.17</td><td class='n'>100%</td></tr></table></div>
+<div class='panel'><h2>The lesson</h2>
+<p>v1 had bugs; from v2 on, every text and code file comes back byte for byte.</p>
+<p>v4 compresses best and still lost: models trained on it learned slightly worse. Tokens per word measure <span class='c'>cost</span>, not quality.</p></div>
+</div><footer><span>python -m tokbench.bench · python -m tokbench.pitfalls</span><span>Apache-2.0</span></footer></body></html>

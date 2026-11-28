@@ -1,0 +1,8 @@
+tokenizers
+tiktoken
+sentencepiece
+huggingface_hub
+datasets
+matplotlib
+pytest
+ruff
