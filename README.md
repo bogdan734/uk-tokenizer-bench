@@ -110,6 +110,7 @@ The toy with all three mistakes lands on the same round-trip numbers as Kalorad 
 - Maksymenko and Turuta, 2025. [Tokenization efficiency of current foundational large language models for the Ukrainian language](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1538165/full).
 - NLLB Team, 2022. [No Language Left Behind](https://arxiv.org/abs/2207.04672) (FLORES-200).
 - [tokka-bench](https://github.com/bgub/tokka-bench): a broader benchmark across 100 languages.
+- Foroutan et al., 2025. [Parity-aware Byte-Pair Encoding](https://arxiv.org/abs/2508.04796): a BPE variant that picks merges to equalise token counts across languages, which is the cost this repository measures.
 
 ## License
 
